@@ -1,0 +1,16 @@
+/*
+Theme Name: Waqarfolio
+Theme URI: https://solutionboxes.com
+Author: Waqar Ali
+Author URI: https://www.linkedin.com/in/waqarbinattam/
+Description: Premium personal branding and portfolio theme for Waqar Ali, AI-Powered SEO and Digital Marketing Expert. Every section is editable from the WordPress admin: Appearance > Customize for texts and contact details, and the Services, Projects, Experience, Client Results, Testimonials, Certifications and Skill Groups menus for repeatable content.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: waqarfolio
+*/
+
+/* Styles are compiled to assets/css/main.css and enqueued from functions.php. */

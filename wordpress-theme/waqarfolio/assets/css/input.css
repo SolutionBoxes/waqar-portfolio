@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --wf-navy: #1b2a4a;
+  --wf-orange: #f7941d;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-display {
+  font-family: "Sora", sans-serif;
+}
+
+::selection {
+  background-color: var(--wf-orange);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--wf-orange);
+  outline-offset: 3px;
+}
+
+/* Hide the WordPress admin bar bump on the fixed navbar. */
+body.admin-bar #wf-navbar {
+  top: 32px;
+}
+
+@layer components {
+  /* Navbar scrolled state (toggled from JS). */
+  #wf-navbar.wf-scrolled {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 45px -15px rgba(27, 42, 74, 0.25);
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  /* Hamburger icon morph. */
+  #wf-menu-toggle.wf-open .wf-burger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  #wf-menu-toggle.wf-open .wf-burger-line:nth-child(2) {
+    opacity: 0;
+  }
+  #wf-menu-toggle.wf-open .wf-burger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* Mobile menu overlay states. */
+  #wf-mobile-overlay.wf-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #wf-mobile-overlay.wf-visible #wf-mobile-menu {
+    transform: translateX(0);
+  }
+
+  /* Scroll reveals: fade/slide until .wf-in is added by IntersectionObserver. */
+  .wf-reveal,
+  .wf-stagger {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wf-reveal.wf-from-left {
+    transform: translateX(-48px);
+  }
+  .wf-reveal.wf-from-right {
+    transform: translateX(48px);
+  }
+  .wf-reveal.wf-in,
+  .wf-stagger.wf-in {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  /* Chart pieces animate when .wf-in lands on them. */
+  .wf-bar,
+  .wf-bar-h {
+    transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      width 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wf-chart-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wf-chart-line.wf-in {
+    stroke-dashoffset: 0;
+  }
+  .wf-chart-area {
+    opacity: 0;
+    transition: opacity 1.2s ease 0.4s;
+  }
+  .wf-chart-area.wf-in {
+    opacity: 1;
+  }
+  .wf-chart-dot {
+    opacity: 0;
+    transform: scale(0);
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .wf-chart-dot.wf-in {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .wf-chart-text {
+    fill: rgba(27, 42, 74, 0.5);
+    font-size: 10px;
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  .link-underline {
+    background-image: linear-gradient(var(--wf-orange), var(--wf-orange));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 2px;
+  }
+
+  .text-gradient-orange {
+    background: linear-gradient(90deg, #f7941d, #fbc981, #f7941d);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(
+        to right,
+        rgba(27, 42, 74, 0.04) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(27, 42, 74, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 60% 60% at 50% 0%, black, transparent);
+    -webkit-mask-image: radial-gradient(
+      ellipse 60% 60% at 50% 0%,
+      black,
+      transparent
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"/c/Users/Solution Boxes/Desktop/Claude/.claude\")",
+      "PowerShell([System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) -split ';' | Select-String -Pattern \"nodejs\")",
+      "Bash(curl -sL --max-time 150 \"https://image.thum.io/get/width/1200/crop/800/png/wait/20/https://lemandxb.com\" -o lemandxb.png)",
+      "Bash(curl -sL --max-time 150 \"https://image.thum.io/get/width/1201/crop/801/png/wait/20/https://lemandxb.com/\" -o lemandxb.png)",
+      "PowerShell(Start-Process \"http://localhost:3000\")",
+      "PowerShell(winget install PHP.PHP.8.3 --silent --accept-package-agreements --accept-source-agreements)",
+      "PowerShell(winget install PHP.PHP.8.4 --silent --accept-package-agreements --accept-source-agreements)",
+      "Bash(curl -sL https://windows.php.net/downloads/releases/releases.json -o __TRACKED_VAR__/php-releases.json)",
+      "PowerShell($scratch = \"C:\\\\Users\\\\SOLUTI~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-Solution-Boxes-Desktop-Claude\\\\035ecbdd-4863-49c2-a9bc-f2f906c56b9d\\\\scratchpad\"; Invoke-WebRequest -Uri \"https://windows.php.net/downloads/releases/php-8.4.23-nts-Win32-vs17-x64.zip\" -OutFile \"$scratch\\\\php.zip\" -UserAgent \"Mozilla/5.0\"; Get-Item \"$scratch\\\\php.zip\" | Select-Object Length)",
+      "PowerShell($scratch = \"C:\\\\Users\\\\SOLUTI~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-Solution-Boxes-Desktop-Claude\\\\035ecbdd-4863-49c2-a9bc-f2f906c56b9d\\\\scratchpad\"; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; & curl.exe -sL --http1.1 --retry 2 \"https://downloads.php.net/~windows/releases/php-8.4.23-nts-Win32-vs17-x64.zip\" -o \"$scratch\\\\php.zip\"; Get-Item \"$scratch\\\\php.zip\" | Select-Object Length)",
+      "Bash(curl -sL \"https://api.github.com/repos/pmmp/PHP-Binaries/releases/latest\")",
+      "PowerShell(Compress-Archive -Path \"C:\\\\Users\\\\Solution Boxes\\\\Desktop\\\\Claude\\\\wordpress-theme\\\\waqarfolio\" -DestinationPath \"C:\\\\Users\\\\Solution Boxes\\\\Desktop\\\\Claude\\\\wordpress-theme\\\\waqarfolio.zip\" -Force)",
+      "Bash(unzip -l waqarfolio.zip)"
+    ]
+  }
+}
