@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { certifications } from "@/lib/data";
+import type { Certification } from "@/lib/defaultContent";
 
-export default function Certifications() {
+export default function Certifications({ certifications }: { certifications: Certification[] }) {
   return (
     <section id="certifications" className="bg-offwhite py-24 md:py-32">
       <Container>

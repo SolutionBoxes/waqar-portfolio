@@ -1,6 +1,6 @@
-import { siteConfig } from "./data";
+import type { SiteConfig } from "./defaultContent";
 
-export function personSchema() {
+export function personSchema(siteConfig: SiteConfig) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -34,7 +34,7 @@ export function personSchema() {
   };
 }
 
-export function organizationSchema() {
+export function organizationSchema(siteConfig: SiteConfig) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -52,7 +52,7 @@ export function organizationSchema() {
   };
 }
 
-export function breadcrumbSchema() {
+export function breadcrumbSchema(siteConfig: SiteConfig) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

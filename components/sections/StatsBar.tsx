@@ -1,9 +1,9 @@
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
-import { stats } from "@/lib/data";
+import type { Stat } from "@/lib/defaultContent";
 
-export default function StatsBar() {
+export default function StatsBar({ stats }: { stats: Stat[] }) {
   return (
     <section className="bg-navy py-16 md:py-20">
       <Container>

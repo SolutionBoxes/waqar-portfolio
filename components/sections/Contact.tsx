@@ -4,17 +4,44 @@ import { FormEvent, useState } from "react";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import SocialIcon from "@/components/ui/SocialIcon";
-import { projectTypes, siteConfig, socials } from "@/lib/data";
+import type { SiteConfig, Social } from "@/lib/defaultContent";
 
-// PLACEHOLDER: this form currently only simulates a submission client-side.
-// Wire it to a real endpoint (API route, Formspree, etc.) before launch.
-export default function Contact() {
-  const [status, setStatus] = useState<"idle" | "submitting" | "sent">("idle");
+export default function Contact({
+  siteConfig,
+  socials,
+  projectTypes,
+}: {
+  siteConfig: SiteConfig;
+  socials: Social[];
+  projectTypes: string[];
+}) {
+  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("submitting");
-    setTimeout(() => setStatus("sent"), 900);
+    setErrorMessage("");
+
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.error || "Something went wrong.");
+      }
+      setStatus("sent");
+      form.reset();
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage(err instanceof Error ? err.message : "Something went wrong.");
+    }
   }
 
   return (
@@ -157,12 +184,16 @@ export default function Contact() {
                 </div>
               </div>
 
+              {status === "error" && (
+                <p className="mt-4 text-sm text-red-600">{errorMessage}</p>
+              )}
+
               <button
                 type="submit"
-                disabled={status !== "idle"}
+                disabled={status === "submitting" || status === "sent"}
                 className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-orange px-7 py-3.5 text-sm font-semibold text-white shadow-premium transition-transform hover:scale-[1.02] active:scale-95 disabled:opacity-70"
               >
-                {status === "idle" && "Send Message"}
+                {(status === "idle" || status === "error") && "Send Message"}
                 {status === "submitting" && "Sending..."}
                 {status === "sent" && "Message Sent ✓"}
               </button>

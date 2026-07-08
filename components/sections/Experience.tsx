@@ -1,9 +1,9 @@
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { experience } from "@/lib/data";
+import type { ExperienceEntry } from "@/lib/defaultContent";
 
-export default function Experience() {
+export default function Experience({ experience }: { experience: ExperienceEntry[] }) {
   return (
     <section id="experience" className="bg-offwhite py-24 md:py-32">
       <Container>

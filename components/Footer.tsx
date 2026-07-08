@@ -1,7 +1,15 @@
-import { navLinks, siteConfig, socials } from "@/lib/data";
+import type { NavLink, SiteConfig, Social } from "@/lib/defaultContent";
 import SocialIcon from "@/components/ui/SocialIcon";
 
-export default function Footer() {
+export default function Footer({
+  navLinks,
+  siteConfig,
+  socials,
+}: {
+  navLinks: NavLink[];
+  siteConfig: SiteConfig;
+  socials: Social[];
+}) {
   return (
     <footer className="border-t border-navy/10 bg-navy text-white">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-6 py-14 md:px-10">

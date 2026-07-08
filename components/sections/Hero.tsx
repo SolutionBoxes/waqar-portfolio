@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { motion, Variants } from "framer-motion";
 import Container from "@/components/ui/Container";
-import { siteConfig, trustBadges } from "@/lib/data";
+import type { SiteConfig } from "@/lib/defaultContent";
 
 const container: Variants = {
   hidden: {},
@@ -16,7 +17,13 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 
-export default function Hero() {
+export default function Hero({
+  siteConfig,
+  trustBadges,
+}: {
+  siteConfig: SiteConfig;
+  trustBadges: string[];
+}) {
   return (
     <section
       id="hero"
@@ -89,10 +96,20 @@ export default function Hero() {
           <span className="absolute inset-6 rounded-full border border-dashed border-navy/15 animate-orbit-reverse" />
           <span className="absolute -inset-4 rounded-full bg-orange/20 blur-3xl" />
 
-          {/* PLACEHOLDER: swap this initials avatar for a real headshot photo (next/image) */}
-          <div className="relative flex h-56 w-56 items-center justify-center rounded-full bg-gradient-to-br from-navy to-navy-600 shadow-premium-lg ring-4 ring-white sm:h-64 sm:w-64 lg:h-72 lg:w-72">
-            <span className="font-display text-6xl font-bold text-white">WA</span>
-          </div>
+          {siteConfig.heroPhoto ? (
+            <Image
+              src={siteConfig.heroPhoto}
+              alt={`${siteConfig.name}, ${siteConfig.role}`}
+              width={288}
+              height={288}
+              priority
+              className="relative h-56 w-56 rounded-full object-cover shadow-premium-lg ring-4 ring-white sm:h-64 sm:w-64 lg:h-72 lg:w-72"
+            />
+          ) : (
+            <div className="relative flex h-56 w-56 items-center justify-center rounded-full bg-gradient-to-br from-navy to-navy-600 shadow-premium-lg ring-4 ring-white sm:h-64 sm:w-64 lg:h-72 lg:w-72">
+              <span className="font-display text-6xl font-bold text-white">WA</span>
+            </div>
+          )}
 
           <motion.span
             initial={{ opacity: 0, y: 10 }}

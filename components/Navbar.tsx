@@ -2,9 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { navLinks, siteConfig } from "@/lib/data";
+import type { NavLink, SiteConfig } from "@/lib/defaultContent";
 
-export default function Navbar() {
+export default function Navbar({
+  navLinks,
+  siteConfig,
+}: {
+  navLinks: NavLink[];
+  siteConfig: SiteConfig;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 

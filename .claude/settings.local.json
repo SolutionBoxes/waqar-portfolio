@@ -13,7 +13,25 @@
       "PowerShell($scratch = \"C:\\\\Users\\\\SOLUTI~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-Solution-Boxes-Desktop-Claude\\\\035ecbdd-4863-49c2-a9bc-f2f906c56b9d\\\\scratchpad\"; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; & curl.exe -sL --http1.1 --retry 2 \"https://downloads.php.net/~windows/releases/php-8.4.23-nts-Win32-vs17-x64.zip\" -o \"$scratch\\\\php.zip\"; Get-Item \"$scratch\\\\php.zip\" | Select-Object Length)",
       "Bash(curl -sL \"https://api.github.com/repos/pmmp/PHP-Binaries/releases/latest\")",
       "PowerShell(Compress-Archive -Path \"C:\\\\Users\\\\Solution Boxes\\\\Desktop\\\\Claude\\\\wordpress-theme\\\\waqarfolio\" -DestinationPath \"C:\\\\Users\\\\Solution Boxes\\\\Desktop\\\\Claude\\\\wordpress-theme\\\\waqarfolio.zip\" -Force)",
-      "Bash(unzip -l waqarfolio.zip)"
+      "Bash(unzip -l waqarfolio.zip)",
+      "PowerShell(winget install GitHub.cli --silent --accept-package-agreements --accept-source-agreements)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); gh auth login --hostname github.com --git-protocol https --web)",
+      "Bash(sleep 8 && cat \"/c/Users/SOLUTI~1/AppData/Local/Temp/claude/C--Users-Solution-Boxes-Desktop-Claude/035ecbdd-4863-49c2-a9bc-f2f906c56b9d/tasks/b67mlv4wu.output\" 2>/dev/null)",
+      "PowerShell(Start-Process \"https://github.com/login/device\")",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); gh auth status)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); Set-Location \"C:\\\\Users\\\\Solution Boxes\\\\Desktop\\\\Claude\"; gh repo create waqar-portfolio --public --source . --remote origin --push)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); Set-Location \"C:\\\\Users\\\\Solution Boxes\\\\Desktop\\\\Claude\"; npx --yes vercel@latest login waqarbinattam@gmail.com)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); Set-Location \"C:\\\\Users\\\\Solution Boxes\\\\Desktop\\\\Claude\"; npx --yes vercel@latest login)",
+      "PowerShell(Start-Process \"https://vercel.com/oauth/device?user_code=CNGW-BFBL\")",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); Set-Location \"C:\\\\Users\\\\Solution Boxes\\\\Desktop\\\\Claude\"; npx vercel whoami)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); Set-Location \"C:\\\\Users\\\\Solution Boxes\\\\Desktop\\\\Claude\"; npx vercel --prod --yes)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); Set-Location \"C:\\\\Users\\\\Solution Boxes\\\\Desktop\\\\Claude\"; npx vercel link --project waqar-portfolio --yes; npx vercel --prod --yes)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}, %{size_download} bytes, %{time_total}s\" \"https://waqar-portfolio-six.vercel.app\")",
+      "Bash(curl -s \"https://waqar-portfolio-six.vercel.app\")",
+      "PowerShell(Start-Process \"https://waqar-portfolio-six.vercel.app\")",
+      "Bash(curl -sI \"http://localhost:3000/admin\")",
+      "Bash(curl -sI \"https://waqar-portfolio-six.vercel.app/admin\")",
+      "Bash(curl -s \"https://waqar-portfolio-six.vercel.app/\" -o /dev/null -w \"Homepage: %{http_code}\\\\n\")"
     ]
   }
 }

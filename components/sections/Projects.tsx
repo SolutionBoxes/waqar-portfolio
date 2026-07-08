@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { projects } from "@/lib/data";
+import type { Project } from "@/lib/defaultContent";
 
-export default function Projects() {
+export default function Projects({ projects }: { projects: Project[] }) {
   return (
     <section id="projects" className="bg-white py-24 md:py-32">
       <Container>
@@ -25,16 +26,27 @@ export default function Projects() {
                 rel="noreferrer"
                 className="group block overflow-hidden rounded-2xl border border-navy/5 shadow-premium transition-shadow hover:shadow-premium-lg"
               >
-                {/* PLACEHOLDER: replace this gradient monogram with a real project screenshot */}
                 <div className="relative h-48 overflow-hidden bg-gradient-to-br from-navy to-navy-600">
                   <motion.div
-                    className="flex h-full w-full items-center justify-center"
+                    className="h-full w-full"
                     whileHover={{ scale: 1.08 }}
                     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <span className="font-display text-3xl font-bold text-white/90">
-                      {project.name.split(".")[0]}
-                    </span>
+                    {project.thumbnail ? (
+                      <Image
+                        src={project.thumbnail}
+                        alt={`${project.name} website screenshot`}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 400px"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center">
+                        <span className="font-display text-3xl font-bold text-white/90">
+                          {project.name.split(".")[0]}
+                        </span>
+                      </div>
+                    )}
                   </motion.div>
                   <div className="absolute inset-0 flex items-end bg-navy/0 p-6 opacity-0 transition-all duration-300 group-hover:bg-navy/70 group-hover:opacity-100">
                     <span className="inline-flex items-center gap-2 text-sm font-semibold text-white">

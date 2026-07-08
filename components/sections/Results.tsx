@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { caseStudies } from "@/lib/data";
+import type { CaseStudy } from "@/lib/defaultContent";
 
 function BarChart({
   bars,
@@ -114,7 +114,7 @@ function LineChart({
   );
 }
 
-export default function Results() {
+export default function Results({ caseStudies }: { caseStudies: CaseStudy[] }) {
   return (
     <section id="results" className="bg-offwhite py-24 md:py-32">
       <Container>

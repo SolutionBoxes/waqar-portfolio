@@ -14,7 +14,9 @@ export const siteConfig = {
   description:
     "Waqar Ali is a Dubai based SEO and AI automation expert with 6+ years of experience in technical SEO, WordPress, e-commerce and social media, known for AI driven entity SEO, topical authority and AEO/GEO ranking strategies.",
   url: "https://waqarali.com", // PLACEHOLDER domain for this portfolio
-  email: "waqar@solutionboxes.com",
+  email: "waqar@solutionboxes.com", // shown publicly on the site
+  inquiryEmail: "waqarbinattam@gmail.com", // contact form submissions are delivered here
+  heroPhoto: "", // empty until uploaded from the admin panel; falls back to initials avatar
   phone: "+971 50 323 5690",
   location: "Dubai, United Arab Emirates",
   languages: ["English", "Urdu", "Punjabi"],
@@ -23,6 +25,13 @@ export const siteConfig = {
   instagram: "https://www.instagram.com/waqarbinattam/",
   company: "Solution Boxes FZC LLC",
   companyUrl: "https://solutionboxes.com",
+};
+
+export const about = {
+  p1: "I started Solution Boxes FZC LLC in 2021 with one goal. Build marketing that earns rankings and sales instead of chasing likes. Six years later that agency has shipped 1,000+ content projects, 100+ websites and 50+ SEO projects for clients across the UAE and beyond.",
+  p2: "My work sits at the intersection of technical SEO and AI. I structure content around entities and topical authority so it ranks in Google, and I build it to answer questions directly so AI Overviews and answer engines can cite it too. That is the AEO and GEO layer most agencies still ignore.",
+  p3: "Outside of SEO strategy, I ship the full stack a brand needs to grow. WordPress and WooCommerce builds, marketplace listings on Amazon and Noon, content and social systems, and the AI automation that ties it all together using Claude AI, WhatsApp API and n8n.",
+  currentNote: "Scaled to 1,000+ content projects, 100+ websites and 50+ SEO projects.",
 };
 
 export const socials = [
@@ -133,18 +142,21 @@ export const projects = [
     url: "https://rkcustomshop.com",
     description: "Website design, 200+ product listings, on-page and technical SEO, conversion optimization.",
     tags: ["Web Design", "E-commerce", "SEO"],
+    thumbnail: "",
   },
   {
     name: "emiratigo.com",
     url: "https://emiratigo.com",
     description: "Website design, product listing, SEO optimization, content structure.",
     tags: ["Web Design", "SEO", "Content"],
+    thumbnail: "",
   },
   {
     name: "alphateknik.ae",
     url: "https://alphateknik.ae",
     description: "Website design, SEO implementation, analytics setup, performance optimization.",
     tags: ["Web Design", "SEO", "Analytics"],
+    thumbnail: "",
   },
   {
     name: "lemandxb.com",
@@ -152,18 +164,21 @@ export const projects = [
     description:
       "Website design, product listing, on-page SEO, UX/UI optimization. Worldwide Meta Ads campaign brought 200+ caravan inquiries in one week.",
     tags: ["Web Design", "SEO", "Meta Ads"],
+    thumbnail: "",
   },
   {
     name: "trailshocks.com",
     url: "https://trailshocks.com",
     description: "E-commerce design, product listing, performance optimization.",
     tags: ["E-commerce", "Performance"],
+    thumbnail: "",
   },
   {
     name: "poojacontracting.com",
     url: "https://poojacontracting.com",
     description: "Corporate website design, structure optimization, performance improvements.",
     tags: ["Corporate", "Web Design"],
+    thumbnail: "",
   },
 ];
 
@@ -359,3 +374,37 @@ export const projectTypes = [
   "Paid Ads Management",
   "Something Else",
 ];
+
+// Full shape of the site's editable content. The CMS (lib/content.ts) reads
+// this as the seed/fallback and stores admin edits as a JSON document with
+// this same shape.
+export const defaultContent = {
+  siteConfig,
+  about,
+  socials,
+  navLinks,
+  trustBadges,
+  stats,
+  services,
+  experience,
+  projects,
+  skillGroups,
+  certifications,
+  caseStudies,
+  testimonials,
+  projectTypes,
+};
+
+export type SiteContent = typeof defaultContent;
+export type SiteConfig = typeof siteConfig;
+export type About = typeof about;
+export type Social = (typeof socials)[number];
+export type NavLink = (typeof navLinks)[number];
+export type Stat = (typeof stats)[number];
+export type Service = (typeof services)[number];
+export type ExperienceEntry = (typeof experience)[number];
+export type Project = (typeof projects)[number];
+export type SkillGroup = (typeof skillGroups)[number];
+export type Certification = (typeof certifications)[number];
+export type CaseStudy = (typeof caseStudies)[number];
+export type Testimonial = (typeof testimonials)[number];

@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { skillGroups } from "@/lib/data";
+import type { SkillGroup } from "@/lib/defaultContent";
 
-export default function Skills() {
+export default function Skills({ skillGroups }: { skillGroups: SkillGroup[] }) {
   return (
     <section id="skills" className="bg-white py-24 md:py-32">
       <Container>

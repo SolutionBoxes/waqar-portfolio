@@ -5,9 +5,9 @@ import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Icon from "@/components/ui/Icon";
-import { services } from "@/lib/data";
+import type { Service } from "@/lib/defaultContent";
 
-export default function Services() {
+export default function Services({ services }: { services: Service[] }) {
   return (
     <section id="services" className="bg-white py-24 md:py-32">
       <Container>

@@ -1,11 +1,9 @@
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { testimonials } from "@/lib/data";
+import type { Testimonial } from "@/lib/defaultContent";
 
-// NOTE: these quotes were drafted from real campaign results (see lib/data.ts).
-// Get each client's approval on the wording before launch.
-export default function Testimonials() {
+export default function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   return (
     <section className="bg-white py-24 md:py-32">
       <Container>

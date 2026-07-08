@@ -1,7 +1,6 @@
-import { siteConfig } from "@/lib/data";
+import type { SiteConfig } from "@/lib/defaultContent";
 
-// PLACEHOLDER: uses siteConfig.phone which is not yet the real WhatsApp number.
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ siteConfig }: { siteConfig: SiteConfig }) {
   const digits = siteConfig.phone.replace(/[^\d]/g, "");
 
   return (
