@@ -6,13 +6,13 @@
 // Replace with the real domain once registered.
 export const siteConfig = {
   name: "Waqar Ali",
-  title: "Waqar Ali — AI-Powered SEO & Digital Marketing Expert",
+  title: "Waqar Ali — SEO Expert & AI Automation Specialist",
   shortTitle: "Waqar Ali",
-  role: "AI-Powered SEO & Digital Marketing Expert",
+  role: "SEO Expert",
   tagline:
-    "Digital Marketing Expert | SEO Specialist | WordPress, E-commerce & Social Media Manager | Founder & CEO of Solution Boxes",
+    "SEO Expert | AI Automation, WordPress, E-commerce & Social Media Specialist | Founder & CEO of Solution Boxes",
   description:
-    "Waqar Ali is a Dubai based SEO and AI automation expert with 6+ years of experience in technical SEO, WordPress, e-commerce and social media, known for AI driven entity SEO, topical authority and AEO/GEO ranking strategies.",
+    "Waqar Ali is a Dubai based SEO expert with 6+ years of experience driving organic growth through technical SEO, entity SEO, topical authority and AI driven AEO/GEO strategy. He also brings WordPress development, e-commerce, social media and AI automation skills to execute the full growth stack.",
   url: "https://waqarali.com", // PLACEHOLDER domain for this portfolio
   email: "waqar@solutionboxes.com", // shown publicly on the site
   inquiryEmail: "waqarbinattam@gmail.com", // contact form submissions are delivered here
@@ -28,9 +28,9 @@ export const siteConfig = {
 };
 
 export const about = {
-  p1: "I started Solution Boxes FZC LLC in 2021 with one goal. Build marketing that earns rankings and sales instead of chasing likes. Six years later that agency has shipped 1,000+ content projects, 100+ websites and 50+ SEO projects for clients across the UAE and beyond.",
-  p2: "My work sits at the intersection of technical SEO and AI. I structure content around entities and topical authority so it ranks in Google, and I build it to answer questions directly so AI Overviews and answer engines can cite it too. That is the AEO and GEO layer most agencies still ignore.",
-  p3: "Outside of SEO strategy, I ship the full stack a brand needs to grow. WordPress and WooCommerce builds, marketplace listings on Amazon and Noon, content and social systems, and the AI automation that ties it all together using Claude AI, WhatsApp API and n8n.",
+  p1: "SEO is the foundation of everything I do. I started Solution Boxes FZC LLC in 2021 to build organic growth strategies that earn rankings and sales instead of chasing likes. Six years later that agency has shipped 1,000+ content projects, 100+ websites and 50+ SEO projects for clients across the UAE and beyond.",
+  p2: "My core expertise is technical and AI driven SEO. I structure content around entities and topical authority so it ranks in Google, and I build it to answer questions directly so AI Overviews and answer engines can cite it too. That is the AEO and GEO layer most agencies still ignore.",
+  p3: "Alongside SEO, I bring the supporting skills a brand needs to execute on that strategy. WordPress and WooCommerce builds, marketplace listings on Amazon and Noon, content and social systems, and the AI automation that ties it all together using Claude AI, WhatsApp API and n8n.",
   currentNote: "Scaled to 1,000+ content projects, 100+ websites and 50+ SEO projects.",
 };
 

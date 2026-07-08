@@ -44,8 +44,8 @@ export default function Hero({
             variants={item}
             className="mt-6 text-4xl font-bold leading-[1.1] text-navy text-balance sm:text-5xl lg:text-6xl"
           >
-            Waqar Ali — <span className="text-gradient-orange animate-gradient-shift">AI-Powered SEO</span>{" "}
-            &amp; Digital Marketing Expert
+            Waqar Ali — <span className="text-gradient-orange animate-gradient-shift">SEO Expert</span>{" "}
+            &amp; AI Automation Specialist
           </motion.h1>
 
           <motion.p variants={item} className="mt-6 max-w-xl text-lg text-navy/70">
@@ -53,9 +53,7 @@ export default function Hero({
           </motion.p>
 
           <motion.p variants={item} className="mt-4 max-w-xl text-base text-navy/60">
-            6+ years turning technical SEO, WordPress builds and e-commerce systems into
-            measurable revenue, built around AI driven entity SEO, topical authority and
-            AEO/GEO strategy so brands show up in Google and in AI answers.
+            {siteConfig.description}
           </motion.p>
 
           <motion.div variants={item} className="mt-10 flex flex-wrap gap-4">

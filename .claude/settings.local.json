@@ -31,7 +31,11 @@
       "PowerShell(Start-Process \"https://waqar-portfolio-six.vercel.app\")",
       "Bash(curl -sI \"http://localhost:3000/admin\")",
       "Bash(curl -sI \"https://waqar-portfolio-six.vercel.app/admin\")",
-      "Bash(curl -s \"https://waqar-portfolio-six.vercel.app/\" -o /dev/null -w \"Homepage: %{http_code}\\\\n\")"
+      "Bash(curl -s \"https://waqar-portfolio-six.vercel.app/\" -o /dev/null -w \"Homepage: %{http_code}\\\\n\")",
+      "Bash(curl -s -X POST \"https://waqar-portfolio-six.vercel.app/api/admin/login\" -H \"Content-Type: application/json\" -d '{\"password\":\"wrong\"}' -o /dev/null -w \"Wrong password: %{http_code}\\\\n\")",
+      "Bash(curl -s -X POST \"https://waqar-portfolio-six.vercel.app/api/admin/login\" -H \"Content-Type: application/json\" -d '{\"password\":\"Ember8149#\"}' -c /tmp/cookies.txt -o /dev/null -w \"Correct password: %{http_code}\\\\n\")",
+      "Bash(curl -s \"https://waqar-portfolio-six.vercel.app/api/admin/content\" -b /tmp/cookies.txt -o /dev/null -w \"Authenticated content fetch: %{http_code}\\\\n\")",
+      "Bash(curl -s \"https://waqar-portfolio-six.vercel.app/api/admin/content\" -o /dev/null -w \"Unauthenticated content fetch: %{http_code}\\\\n\")"
     ]
   }
 }
